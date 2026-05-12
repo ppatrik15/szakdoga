@@ -7,8 +7,8 @@ const { Pool } = pg;
 const pool = new Pool({
 	user: process.env.DB_USER,
 	password: process.env.DB_PASSWORD,
-	host: 'localhost',
-	port: process.env.DB_PORT,
+	host: process.env.DB_HOST || 'localhost',
+	port: process.env.DB_PORT || 5432,
 	database: process.env.DB_NAME,
 });
 
@@ -83,6 +83,7 @@ const createTables = async () => {
         title VARCHAR(255) NOT NULL,
         description TEXT,
         cover_image_url TEXT,
+        syllabus JSONB DEFAULT '[]'::jsonb,
         visibility VARCHAR(50) DEFAULT 'private' CHECK (visibility IN ('public', 'private')),
         created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
@@ -97,7 +98,7 @@ const createTables = async () => {
       CREATE TABLE course_members (
         course_id UUID REFERENCES courses(id) ON DELETE CASCADE,
         user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-        role VARCHAR(50) NOT NULL CHECK (role IN ('student', 'co_teacher')),
+        role VARCHAR(50) NOT NULL CHECK (role IN ('student', 'co_teacher', 'owner')),
         status VARCHAR(50) DEFAULT 'pending' CHECK (status IN ('pending', 'active', 'rejected')),
         custom_permissions JSONB DEFAULT '{}'::jsonb,
         local_tags JSONB DEFAULT '[]'::jsonb,
