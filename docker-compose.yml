@@ -1,0 +1,51 @@
+name: elearning
+
+services:
+   # Database service
+   postgres_db:
+      image: postgres:16-alpine
+      container_name: elearning_postgres
+      restart: always
+      ports:
+         - '${DB_PORT}:5432'
+      environment:
+         POSTGRES_USER: ${DB_USER}
+         POSTGRES_PASSWORD: ${DB_PASSWORD}
+         POSTGRES_DB: ${DB_NAME}
+      volumes:
+         - ./db_data:/var/lib/postgresql/data
+
+   # Backend service
+   backend:
+      build:
+         context: ./backend
+         dockerfile: Dockerfile
+      container_name: elearning_backend
+      restart: always
+      ports:
+         - '5000:5000'
+      env_file:
+         - .env
+      environment:
+         - DB_HOST=elearning_postgres
+         - DB_PORT=5432
+      volumes:
+         - ./backend:/app
+         - /app/node_modules
+      depends_on:
+         - postgres_db
+
+   # Frontend service
+   frontend:
+      build:
+         context: ./frontend
+         dockerfile: Dockerfile
+      container_name: elearning_frontend
+      restart: always
+      ports:
+         - '5173:5173'
+      volumes:
+         - ./frontend:/app
+         - /app/node_modules
+      depends_on:
+         - backend

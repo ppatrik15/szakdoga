@@ -1,0 +1,54 @@
+# Kurzus tartalmának részletes leírása
+
+
+## 1. Modulok
+
+Minden modul egy öneálló egységet alkot. Ez egy olyan elem, amiben az egyes leckék függőleges listaszerűen vannak elrendezve, egymás alatt. A könnyen átláthatóság segítésére ezeket a modulokat egyesével össze lehet csukni (collapse) vagy kinyitni. Ez az állapot diákonként adatbázisban tárolt a kényelmes használat elősegítésére. 
+
+A modulok láthatósága egy afféle címkés megoldással kezelhező. Azaz egy adott modulhoz csak azok a tagok férnek hozzá, akik egy adott címkével (pl. "kedd12") rendelkeznek a kurzusok belül.
+
+
+## 2. Leckék
+
+Egy modulon belül több lecke is létrehozható. Ezek többféle típusúak lehetnek:
+
+* Szöveges blokk: Formázott egyszerű szöveg (plain text) és kattintható web linkek
+
+* Beágyazott média: Képek és videók megjelenítése
+
+* Feltöltött fájlok: Különböző típusú (pl. pdf, zip, txt, forráskód, stb.) fájlok letöltése. Opcionálisan cím és leírás is megadható.
+
+* Teszt: egy címből, opcionális rövid leírásból és egy "kitölt" gombból áll, ami a teszt kitöltő oldalára navigál.
+
+Minden lecke adatai szerkeszthető az oktatók számára. Rendelkeznek valamint egy "teljesített" mezővel (checkbox), ami segítségével a diákok saját maguknak vezethetik az előrehaladásukat. Ez nincs korlátozhva, szabadon ki-be aktiválható.
+
+
+## 3. Tesztek
+
+A kurzushoz tartozó tanárok teszteket készíthetnek, amik segítségével a diákok tudását ellenőrízhetik. A kurzushoz tartozó értékelés (0-100%) ezen tesztek összesített eredményeiből számolódik.
+
+A tesztek készítése egy szerkesztőben történik, ahol lehetőség van "kérdésbank" fájl feltöltésére (megadott formátumú json), illetve különböző típusú kérdések manuális megadására is. A teszt kérdések mentése után a feltöltött fájlban található kérdések/feladatok és manuálisan megadott feladatok egyetlen kérdésbanká szerveződnek össze, ami elnevezés után adatbázisban tárolódik, hogy a teszt feladatok újra-felhasználhatók legyenek.
+
+Egy teszthez többféle típusú feladat is megadható. Az egyes feladatok típusa határozza meg a válasz beviteli módját, illetve a pontozásának módját. Ezek a feladattípusok a következőek lehetnek:
+
+* Rövid szöveg: A megoldás egy rövid szöveg (pár szó, vagy mondat) megadásával történik egy szövegdobozba. Ezekhez opcionálisan megadható lehetséges helyes megoldások a szerkesztőben (vagy feltöltött json fájlban). A kiértékelés történhet manuálisan, vagy autómatikusan ha vannak előre megadott megoldások.
+
+* Hosszú szöveg: A megoldás egy hosszabb szöveg megadásával történik egy nagyobb beviteli mezőben. Ezen feladatok javítása csakis manuálisan történhet.
+
+* Radio: Egy kérdésből áll, amire az egyetlen választ az előre megadott opciók közzül kell kiválasztani. Mivel az adható válaszok száma limitált, így ez mindig kiértékelődik automatikusan. A pont viszont később manuálisan módosítható javításnál.
+
+* Checkbox: Egy kérdésből áll, amire a helyes válasz(okat) az előre megadott opciók közzül kell kiválasztani. A lehetséges válaszok száma minimum 1 és maximum a kérdések száma. Ezek automatikusan értékelődnek ki, de itt is lehetőség van manuálisan módosítani a szerzett pontszámot javítás során.
+
+* Szavak behelyettesítése: A feladat egy folyó szövegből áll, aminek közepén hiányzó szövegrészek helyett lenyíló (dropdown) menük segítségével lehet kiválasztani a helyes megoldást. Egy-egy lenyíló menü legalább 2 lehetséges opciót tartalmaz. A kiértékelés itt is automatikus, de a kapott pont javítás során módosítható.
+
+* Fájlfeltöltés: Itt az adott feladat megoldása egy, vagy több fájl feltöltésével adható meg. A feltöltés lehetséges egy "feltölt" gombbal, vagy drag-and-drop területtel. Itt a pontozás csakis manuális lehet.
+
+A kérdéssor összeállítása után lehetőség van a megjelenített kérdések számának megadására. Van opció (checkbox) az összes kérdés megjelenítésére, vagy beviteli mező segítségével egy szám megadására 1 és a kérdése számának összege között.
+
+Lehetőség van valamint a kérdések sorrendjének megadására is, ha az összes kérdés látható. A kérdések megjeleníthetőek megadott sorrendben. Ilyenkor a kérdések sorra követik egymást, ahogy létrehozásra kerültek (elsőnek a manuális, utánna a fájlból importált). Lehetőség van valamint a kérdések randomizálására is. Ilyenkor a teszt kitöltésekor minden diák számára véletlenszerű sorrendben lesznek láthatóak a kérdések.
+
+Egy teszt akkor kerül osztályozott státuszba, ha minden egyes feladat értékelésre került. Az adott diák csakis akkor tekintheti meg az egyes tesztek eredményét, ha az osztályozott státuszban van. Ez az eredmény egy százalékos érték, ami azt mutatja hogy a megszerezhető pontok hány százalékát érte el.
+
+Az egyes tesztek létrehozásánál megadható még valamint maximális próbálkozások száma is. Ilyenkor az egyes diákok annyiszor ismételhetik meg a teszt kitöltését, amennyi a maximális próbálkozások értéke. Ezeket a próbálkozásokat a tanárok egyesével értékelik, és a teszt végső eredménye az a próbálkozás lesz, ahol a hallgató a legtöbb pontot szerezte. 
+
+Lehetőség van valamint még határidők állítására is. Ez lehet relatív és abszolút. Azaz megadható egy pontos dátum és idő, ami után a teszt lezáródik és nem lesz kitölthető. Valamint megadható egy időkorlát, ami onnantól kezdve számolódik, hogy a teszt elkezdődött. Például egy teszt lehet kitölthető 2026.07.15. 15:45 időpontig, és ezen belül 35 perc áll rendelkezésre a kitöltésre, ami után automatikusan mentésre kerülnek a válaszok és lezárul.

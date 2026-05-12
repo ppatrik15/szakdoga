@@ -1,0 +1,32 @@
+# CourseHub
+
+## Szakdolgozat vagy diplomamunka tervezett címe
+
+Webalapú oktatásmenedzsment rendszer tervezése és fejlesztése
+
+
+## Téma általános leírása
+
+A szakdolgozat célja egy modern, webes Oktatásmenedzsment Rendszer (LMS) tervezése és fejlesztése Node.js és React alapokon. A rendszer lehetővé teszi online kurzusok létrehozását, közzétételét és elvégzését. A projekt fókuszában a strukturált tananyagkezelés, a szerepkör-alapú hozzáférés (Tanár/Diák) és a biztonságos adatkezelés áll. A hitelesítést egy fejlett, kettős token-alapú (Access/Refresh) mechanizmus biztosítja. A rendszer támogatja az automatizált kvízeket és a beadandó feladatokat.
+
+## Elvégzendő munka és ütemezése havi bontásban
+
+A munkaterv a Szakdolgozat I. és II. tárgyak követelményeihez igazodva, a két félév során rendelkezésre álló körülbelül 6 hónapos fejlesztési időszakkal számol. A megvalósítás modern webes (PostgreSQL, Express, React, Node.js) stacken történik.
+
+1. Hónap: Rendszertervezés és Adatbázis
+A funkcionális követelmények és a kurzusok láthatósági szabályainak (publikus/privát) véglegesítése. A relációs adatbázis-modell megtervezése PostgreSQL környezetben (felhasználók, kurzusok, leckék kapcsolatai). Az adatbázis sémák létrehozása. A fejlesztői környezet konfigurálása és a verziókezelő rendszer (Git) inicializálása.
+
+2. Hónap: Backend és Biztonság
+A Node.js szerver felállítása és az adatbázis-kapcsolat kiépítése. A biztonságos hitelesítés implementálása: regisztráció, belépés, jelszó-titkosítás. Munkamenet-kezelés Access és Refresh token mechanizmussal. A jogosultsági rendszer (RBAC) backend oldali integrációja. A kurzuskezelő API alapjainak (létrehozás, listázás, szűrés) elkészítése.
+
+3. Hónap: Frontend alapok és Keresés
+A React alapú kliensoldal felépítése. A bejelentkezési és regisztrációs űrlapok elkészítése. A publikus "Landing Page" fejlesztése globális keresővel és szűrőkkel (kategória, tanár). A bejelentkezett felhasználó "Dashboard"-jának kialakítása a saját (publikus és privát) kurzusainak listázására. A tanári felület alapjainak (új kurzus űrlap) elkészítése.
+
+4. Hónap: Tartalomkezelés és Jogosultságok
+A kurzusszerkesztő modul fejlesztése: modulok és leckék dinamikus kezelése, szöveges tartalmakhoz Rich Text Editor integrálása. A fájlkezelés backend és frontend logikája: borítóképek, PDF-ek és videók feltöltése, valamint azok jogosultság-alapú kiszolgálása. A privát kurzusok meghívásos rendszerének (email alapú hozzárendelés) leprogramozása.
+
+5. Hónap: Tanulás és Számonkérés
+A kurzuslejátszó felület elkészítése a leckék megjelenítésével és a haladás követésével (Progress Tracking). A kvíz-motor implementálása: kérdéssorok összeállítása tanári oldalon, kitöltés és automatikus kiértékelés diák oldalon. A beadandó feladatok kezelése: fájlfeltöltés és manuális értékelő felület biztosítása.
+
+6. Hónap: Minőségbiztosítás és Dokumentáció
+A rendszer teljes körű funkcionális tesztelése és a hibák javítása. A kód refaktorálása a "Clean Code" elvek alapján. A felhasználói felület (UI) finomhangolása. A szakdolgozat szöveges részének megírása és a rendszer demonstrációs környezetbe történő telepítése.

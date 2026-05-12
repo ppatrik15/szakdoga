@@ -1,0 +1,123 @@
+# Funkcionális és rendszer terv
+
+
+## 1. A project célja
+
+A project célja egy modern, webalapú Oktatásmenedzsment Rendszer (LMS) tervezése és fejlesztése Node.js és React alapokon. Az alkalmazás célja, hogy lehetőséget biztosítson online kurzusok strukturált létrehozására, megosztására és menedzselésére. A rendszer technológiai megvalósítása modern webes stack-en történik (PostgresSQL, Express, React, Node.js). A project fókuszában a strukturált tananyagkezelés, szerepkör-alapú hozzáférés és biztonságos adatkezelés áll.
+
+
+## 2. Szerepkörök és Jogosultságkezelés
+
+A rendszer többszintű jogosultsági rendszerrel rendelkezik (RBACK).
+
+
+### 2.1 Globális Szerepkörök (Platform szint)
+
+* Látógató (Vendég): Nem bejelentkezett felhasználó. Böngészheti a publikus felületeket és regisztrálhat.
+
+* User: Bejelentkezett felhasználó. Saját kurzusokat hozhat létre, amik adatlapját szerkesztheti, leckéket és teszteket készíthet, javíthatja és pontozhatja a diákok által kitöltött teszteket, illetve kurzus szinten osztályozhatja a diákokat. Valamint jelentkezhet más által létrehozott publikus kurzusokra és fogyaszthatja azok tananyagait. 
+
+* Adminisztrátor: Globális jogokkal rendelkezik. Kezeli a főkategóriákat és a felhasználói fiókokat. Ezek mellett joga van még listázni és hozzáférni a privát és publikus kurzusokhoz egyaránt. Valamint ezekben létrehozó-tanári szerepi jogai is vannak, azaz minden kurzus adatait és tartalmát korlátok nélkül szerkesztheti és törölheti. 
+
+
+### 2.2. Kurzus-szintű Jogosultságok (ACL)
+
+* Kurzus Tulajdonos: A kurzus létrehozója. Meghamisíthatatlan, kizárólagos jogkörrel rendelkezik az adott kurzus felett (pl. kurzus törlése, adatlap módosítása, tagok jogainak kezelése).
+
+* Társoktató (Co-teacher): A tulajdonos által meghívott oktató. Alapértelmezetten jogai vannak a kurzus tartalmának kezelésére (pl. leckék, tesztek létrehozása és szerkesztése, tesztek javítása, stb.). Azek az alapértelmezett jogok a tulajdonos által szűkíthetők vagy bővíthetők (pl. csak tesztet javíthat, de nem törölhet; vagy alap jogai mellett szerkesztheti a kurzus adatlapjának elemeit).
+
+* Résztvevő (Enrolled Student): a kurzushoz hozzáférő tanuló.
+
+
+## 3. Adatmodell és Tárolási Architektúra
+
+A relációs adatmodell tárolása PostgresSQL adatbázisban történik, kiegészítve a NoSQL-szerű rugalmasságot biztosító JSONB adattípus stratégiai használatával.
+
+* Hibrid Tartalomkezelés: A leckék heterogén tartalmai (szöveg, link, beágyazott média) és a komplex kvíz-beállítások (határidők, kérdések) egységesen, JSONB formátumban kerülnek tárolásra.
+
+* Dinamikus Válaszlapok: A diákok tesztekre és feladatokra adott válaszai szintén egyetlen JSONB rekordban tárolódnak kitöltésenként (Attempt), biztsítva az optimális lekérdezési sebességet.
+
+* Hibrid Kategorizálás:
+
+    * Kategóriák: Adminisztrátorok által kezelt, szigorú 1:N kapcsolatú főkategóriák a fő navigációhoz.
+    
+    * Címkék (Tags): Felhasználók által generált, bevitelkor automatikusan normalizált (slug), N:M kapcsolatú címkék a gyors és hatékony szűréshez.
+
+
+## 4. Funkcionális Követelmények
+
+
+### 4.1 Hitelesítés és Biztonság
+
+* Biztonságos regisztráció és bejelentkezés jelszó-titkosítással.
+
+* Munkamenet-kezelés adatbázissal támogatott, kettős (Access és Refresh) token mechanizmussal.
+
+* "Elfelejtett jelszó" funkció időkorlátos, emailben kiküldött visszaállító linkkel.
+
+
+### 4.2. Publikus Felületek
+
+* Publikus "Landing Page" globális keresővel és szűrőkkel, amelyek kategória és tanár alapján is működnek.
+
+* Publikus kurzusok adatlapjának (leírás, tematika, oktató) megtekintése hitelesítés nélkül is.
+
+
+### 4.3. Kurzusmenedzsment
+
+* Új kurzus létrehozása, metaadatok (pl. borítókép, leírás) szerkesztése
+
+* Láthatósági szabályok (publikus vagy privát) beállítása.
+
+* Privát kurzusok esetében emailcím alapú meghívásos rendszer a tanulók csatlakoztatására.
+
+* Kurzusszerkesztő modul: modulok (témakörök) és leckék dinamikus, hierarchikus kezelése.
+
+* Rich Text Editor integrálása a szöveges tartalmak formázásához.
+
+* Fájlkezelés: képek, PDF-ek, videók feltöltése és jogosultság-alapú kiszolgálása.
+
+* Láthatóság kezelés modulok és leckék között: Lehetőség egész modulok, vagy csak egyes leckék láthatóságának korlátozásának korlátozása kurzus tagokra kirendelt címkék alapján. Ezeket a címkéket Kurzus Tulajdonos (vagy co-teacher speciális joggal) oszt ki diákoknak. (pl. egy modul vagy adott lecke csak egy "kedd12" címkével ellátott tagok számára látható)
+
+
+### 4.4. Tanulási Élmény és Számonkérés
+
+* Dashboard: A bejelentkezett felhasználók saját kurzusainak listázása, szűrése és rendezése.
+
+* Kurzuslejátszó: A leckék megjelenítése és a tanulási haladás követése (Progress Tracking).
+
+* Számonkérés (Kvíz-motor implementálása): kérdéssorok összeállítása tanári oldalon, kitöltése és automatikus (és/vagy tanár által manuális) kiértékelése diák oldalon.
+
+    * Fix és véletlenszerű (randomizált) kérdéssorok támogatása.
+    
+    * Beadandó feladatok kezelése fájlfeltöltéssel.
+    
+    * Határidók és időkorlátok (relatív és abszolút) kikényszerítése.
+    
+* Értékelés: Manuális értékelő felület a tanárok számára, ahol pontozhatják a diákok által kitöltött teszteket (per attempt, több esetén a legjobb pont tartozik az adott teszthez)
+
+* Naptár: A diákok határidós feladatainak (kvízek, beadandók) autómatikus megjelenítése egy integrált naptár nézetben.
+
+
+### 4.5. Kommunikáció és Értesítések
+
+* Belső üzenetküldő (Inbox): Aszinkron, platformon belül üzenetküldés a felhasználók között.
+
+* Értesítési Központ (Notification Center): Valós idejű UX elemekkel (pl. vizuális jelzők) támogatott központ, amely gyűjti:
+
+    * Kurzusmeghívókat
+    
+    * A közeledő határidőkre vonatkozó rendszer-figyelmeztetéseket (CRON job alapú automatizáció)
+    
+    * Az olvasatlan belső üzeneteket
+    
+* Direkt email: Az oktatók publikus email címének integrálása (mailto link) a gyors külső kapcsolatfelvételhez.
+
+
+## 5. Nem Funkcionális követelmények
+
+* Fejlesztői Környezet: A futtatási környezet egységesítése Docker konténerek használatával.
+
+* Kódminőség: A forráskód refaktorálása és karbantartása a "Clean Code" elvek, valamint linting (ESLint, Prettier) szabályok alapján.
+
+* Verziókezelés: Git alapú verziókezelés
